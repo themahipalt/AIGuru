@@ -1,0 +1,54 @@
+[
+  {
+    "title": "Photosynthesis — Class 9 Biology",
+    "content": "Photosynthesis is the process by which green plants make their own food using sunlight, water, and carbon dioxide. The chlorophyll in leaves captures sunlight. The equation: 6CO2 + 6H2O + light → C6H12O6 + 6O2. This happens in two stages: Light Reactions (in thylakoids) and the Calvin Cycle (in stroma). Plants are called autotrophs because they make their own food. Photosynthesis is the basis of all food chains on Earth."
+  },
+  {
+    "title": "Cell — The Basic Unit of Life (Class 9 Biology)",
+    "content": "The cell is the basic structural and functional unit of all living organisms. Robert Hooke discovered cells in 1665. Two types: Prokaryotic (no nucleus, e.g., bacteria) and Eukaryotic (has nucleus, e.g., plant and animal cells). Cell organelles: Nucleus (control center), Mitochondria (powerhouse, ATP production), Chloroplast (photosynthesis in plants), Ribosome (protein synthesis), Golgi body (packaging), Endoplasmic Reticulum (transport). Cell membrane controls what enters/exits the cell."
+  },
+  {
+    "title": "Newton's Laws of Motion — Class 9 Physics",
+    "content": "Newton's First Law (Inertia): A body remains at rest or in uniform motion unless acted upon by an external force. Example: a ball rolling on a frictionless surface keeps rolling. Second Law: F = ma (Force = mass × acceleration). More force needed to accelerate heavier objects. Third Law: Every action has an equal and opposite reaction. Example: when you jump, you push Earth down and Earth pushes you up. These laws explain all everyday motion from cricket balls to rockets."
+  },
+  {
+    "title": "Gravitation — Class 9 Physics",
+    "content": "Newton's Law of Universal Gravitation: Every object attracts every other object with a force proportional to the product of their masses and inversely proportional to the square of the distance between them. F = Gm1m2/r². G = 6.67 × 10⁻¹¹ Nm²/kg². Acceleration due to gravity on Earth (g) = 9.8 m/s². Weight = mg. The Moon orbits Earth due to gravitational attraction. Free fall: all objects fall at the same rate regardless of mass (in vacuum)."
+  },
+  {
+    "title": "Chemical Reactions and Equations — Class 10 Chemistry",
+    "content": "A chemical reaction involves the breaking and forming of chemical bonds. Types of reactions: (1) Combination: A + B → AB, e.g., 2H2 + O2 → 2H2O. (2) Decomposition: AB → A + B, e.g., 2H2O2 → 2H2O + O2. (3) Displacement: A + BC → AC + B, e.g., Zn + H2SO4 → ZnSO4 + H2. (4) Double Displacement: AB + CD → AD + CB. (5) Oxidation-Reduction (Redox): involves transfer of electrons. Law of Conservation of Mass: mass of reactants = mass of products. Balancing equations respects this law."
+  },
+  {
+    "title": "Acids, Bases and Salts — Class 10 Chemistry",
+    "content": "Acids taste sour, turn blue litmus red, have pH < 7. Examples: HCl (hydrochloric acid), H2SO4 (sulfuric acid), CH3COOH (acetic acid in vinegar). Bases taste bitter, turn red litmus blue, have pH > 7. Examples: NaOH (sodium hydroxide), Ca(OH)2. Neutral substances have pH = 7 (e.g., pure water). pH scale: 0-6 acidic, 7 neutral, 8-14 basic. Neutralization: Acid + Base → Salt + Water. HCl + NaOH → NaCl + H2O. Universal indicator shows pH by color."
+  },
+  {
+    "title": "Algebra — Class 10 Mathematics",
+    "content": "Linear equations: ax + b = 0, solution x = -b/a. Simultaneous equations solved by substitution or elimination. Quadratic equations: ax² + bx + c = 0. Solved by: (1) Factorization, (2) Completing the square, (3) Quadratic formula: x = [-b ± √(b²-4ac)] / 2a. Discriminant D = b²-4ac: D>0 two real roots, D=0 one root, D<0 no real roots. Arithmetic Progression (AP): a, a+d, a+2d... Sum of n terms = n/2 × (2a + (n-1)d). Geometric Progression (GP): a, ar, ar²... Sum = a(rⁿ-1)/(r-1)."
+  },
+  {
+    "title": "Coordinate Geometry — Class 10 Mathematics",
+    "content": "Cartesian plane: x-axis (horizontal) and y-axis (vertical) intersect at origin (0,0). A point P(x,y): x is abscissa, y is ordinate. Distance formula: d = √[(x2-x1)² + (y2-y1)²]. Section formula (internal division): P = [(m·x2+n·x1)/(m+n), (m·y2+n·y1)/(m+n)]. Midpoint formula: M = [(x1+x2)/2, (y1+y2)/2]. Area of triangle with vertices (x1,y1), (x2,y2), (x3,y3): ½|x1(y2-y3) + x2(y3-y1) + x3(y1-y2)|. Slope of a line: m = (y2-y1)/(x2-x1). Parallel lines have equal slopes. Perpendicular lines: m1 × m2 = -1."
+  },
+  {
+    "title": "French Revolution — Class 9 History",
+    "content": "The French Revolution (1789-1799) transformed France from monarchy to republic. Causes: (1) Financial crisis due to wars (2) Social inequality: Three Estates (clergy, nobility, commoners) (3) Enlightenment ideas (liberty, equality, fraternity) (4) Food shortage and high bread prices. Key events: Estates-General meeting (May 1789), formation of National Assembly, Storming of the Bastille (July 14, 1789 — now French national day), Declaration of Rights of Man, execution of King Louis XVI (1793), Reign of Terror under Robespierre, rise of Napoleon Bonaparte. Legacy: spread of democratic ideals across Europe."
+  },
+  {
+    "title": "Indian Independence Movement — Class 10 History",
+    "content": "India's struggle for independence from British rule: Key leaders: Mahatma Gandhi, Jawaharlal Nehru, Subhas Chandra Bose, B.R. Ambedkar, Bhagat Singh, Sardar Patel. Major movements: (1) Non-Cooperation Movement (1920-22): boycott of British goods and institutions (2) Civil Disobedience Movement (1930): Dandi March — Gandhi walked 241 miles to make salt (3) Quit India Movement (1942): 'Do or Die'. Partition of India and Pakistan (August 14-15, 1947). India became republic on January 26, 1950. First Prime Minister: Nehru. First President: Rajendra Prasad."
+  },
+  {
+    "title": "Indian Constitution and Fundamental Rights — Class 9 Civics",
+    "content": "The Indian Constitution was adopted on November 26, 1949 and came into effect on January 26, 1950 (Republic Day). Dr. B.R. Ambedkar was the chief architect. Preamble: 'We the people of India... constitute India into a Sovereign Socialist Secular Democratic Republic.' Fundamental Rights (Part III): (1) Right to Equality (Articles 14-18) (2) Right to Freedom (Articles 19-22) (3) Right against Exploitation (Articles 23-24) (4) Right to Freedom of Religion (Articles 25-28) (5) Cultural and Educational Rights (Articles 29-30) (6) Right to Constitutional Remedies (Article 32). Directive Principles (Part IV): guidelines for governance. Fundamental Duties (Article 51A): added by 42nd Amendment."
+  },
+  {
+    "title": "Python Programming Basics",
+    "content": "Python is a high-level, interpreted, dynamically-typed programming language. Variables: x = 5, name = 'Ravi', is_student = True. Data types: int (5), float (3.14), str ('hello'), bool (True/False), list ([1,2,3]), dict ({'key': 'value'}), tuple ((1,2,3)). Input/Output: print('Hello'), name = input('Enter name: '). Conditions: if x > 5: print('big') elif x == 5: print('five') else: print('small'). Loops: for i in range(5): print(i). while x > 0: x -= 1. Functions: def add(a, b): return a + b. result = add(3, 4). Lists: fruits = ['mango', 'banana']. fruits.append('apple'). fruits[0] gives 'mango'. len(fruits) gives 3."
+  },
+  {
+    "title": "Python Functions and OOP",
+    "content": "Functions in Python: def function_name(parameters): return value. Default parameters: def greet(name='Student'): return f'Hello {name}'. *args for variable arguments. **kwargs for keyword arguments. Lambda: square = lambda x: x**2. Object-Oriented Programming: class Student: def __init__(self, name, age): self.name = name; self.age = age. def study(self): print(f'{self.name} is studying'). Inheritance: class TopperStudent(Student): def get_award(self): print('Award!'). Encapsulation: use _ for private attributes. Polymorphism: same method name different behavior. Modules: import math; math.sqrt(16) = 4.0. pip install <package> to install libraries."
+  }
+]

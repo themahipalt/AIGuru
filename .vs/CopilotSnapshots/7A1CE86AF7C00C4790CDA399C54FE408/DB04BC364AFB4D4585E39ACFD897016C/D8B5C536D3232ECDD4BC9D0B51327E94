@@ -1,0 +1,16 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>AI Guru — Offline Personal Teacher for Bharat 🇮🇳</title>
+  <base href="/">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="AI-powered offline education platform using Gemma 4 for rural India">
+  <meta name="theme-color" content="#1a1a2e">
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+</head>
+<body>
+  <app-root></app-root>
+</body>
+</html>

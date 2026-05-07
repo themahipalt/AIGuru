@@ -1,0 +1,220 @@
+<div class="quiz-page">
+
+  <!-- ── Quiz Setup Screen ─────────────────────────────────────────── -->
+  @if (phase === 'setup') {
+    <div class="quiz-setup card">
+      <div class="card-header">
+        <h2>📝 Generate a Quiz</h2>
+        <p>Test your knowledge with AI-generated questions powered by Gemma 4</p>
+      </div>
+
+      <div class="form-grid">
+        <div class="form-group">
+          <label>Topic</label>
+          <input class="form-input" [(ngModel)]="config.topic"
+                 placeholder="e.g. Photosynthesis, Algebra, French Revolution..." />
+        </div>
+
+        <div class="form-group">
+          <label>Number of Questions</label>
+          <div class="btn-group">
+            <button *ngFor="let n of [3,5,10]" class="qty-btn"
+                    [class.active]="config.numQuestions === n"
+                    (click)="config.numQuestions = n">{{ n }}</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Difficulty <span class="auto-tag" *ngIf="config.autoDifficulty">🤖 Auto</span></label>
+          <div class="btn-group">
+            <button *ngFor="let d of difficulties" class="diff-btn"
+                    [class.active]="config.difficulty === d.value"
+                    [class]="'diff-btn diff-' + d.value"
+                    [disabled]="config.autoDifficulty"
+                    (click)="config.difficulty = d.value">
+              {{ d.icon }} {{ d.label }}
+            </button>
+          </div>
+          <label class="auto-label">
+            <input type="checkbox" [(ngModel)]="config.autoDifficulty">
+            Auto-adjust based on my progress
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label>Language</label>
+          <select class="form-input" [(ngModel)]="config.language">
+            <option *ngFor="let l of languages" [value]="l">{{ l }}</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="quick-topics">
+        <p class="quick-label">Quick topics:</p>
+        <button class="quick-chip" *ngFor="let t of quickTopics" (click)="config.topic = t">{{ t }}</button>
+      </div>
+
+      <button class="generate-btn" [disabled]="!config.topic.trim() || isGenerating" (click)="generateQuiz()">
+        @if (isGenerating) {
+          <span class="spinner"></span> Generating quiz...
+        } @else {
+          🚀 Generate Quiz
+        }
+      </button>
+
+      @if (errorMsg) {
+        <div class="error-msg">⚠️ {{ errorMsg }}</div>
+      }
+    </div>
+  }
+
+  <!-- ── Quiz In Progress ──────────────────────────────────────────── -->
+  @if (phase === 'quiz' && quiz) {
+    <div class="quiz-active">
+
+      <!-- Header bar -->
+      <div class="quiz-header card">
+        <div class="quiz-meta">
+          <span class="quiz-topic">📚 {{ quiz.topic }}</span>
+          <span class="quiz-diff diff-{{ quiz.difficulty }}">{{ quiz.difficulty }}</span>
+          @if (quiz.auto_adjusted) {
+            <span class="quiz-auto">🤖 Auto-adjusted</span>
+          }
+        </div>
+        <div class="quiz-progress-bar">
+          <div class="progress-fill" [style.width.%]="progressPct"></div>
+        </div>
+        <div class="quiz-counter">{{ currentIndex + 1 }} / {{ quiz.questions.length }}</div>
+      </div>
+
+      <!-- Question card -->
+      <div class="question-card card">
+        <p class="question-number">Question {{ currentIndex + 1 }}</p>
+        <p class="question-text">{{ currentQuestion.question }}</p>
+
+        <div class="options-grid">
+          <button
+            *ngFor="let opt of currentQuestion.options; let i = index"
+            class="option-btn"
+            [class.selected]="selectedAnswers[currentIndex] === optionLetter(i)"
+            (click)="selectAnswer(optionLetter(i))">
+            <span class="option-letter">{{ optionLetter(i) }}</span>
+            <span class="option-text">{{ opt.substring(3) || opt }}</span>
+          </button>
+        </div>
+
+        <div class="question-nav">
+          <button class="nav-btn" [disabled]="currentIndex === 0" (click)="prevQuestion()">
+            ← Previous
+          </button>
+
+          @if (currentIndex < quiz.questions.length - 1) {
+            <button class="nav-btn primary" [disabled]="!selectedAnswers[currentIndex]" (click)="nextQuestion()">
+              Next →
+            </button>
+          } @else {
+            <button class="nav-btn submit-btn"
+                    [disabled]="!allAnswered || isEvaluating"
+                    (click)="submitQuiz()">
+              @if (isEvaluating) { ⏳ Evaluating... }
+              @else { ✅ Submit Quiz }
+            </button>
+          }
+        </div>
+
+        <!-- Answer progress dots -->
+        <div class="answer-dots">
+          <span *ngFor="let q of quiz.questions; let i = index"
+                class="dot"
+                [class.answered]="selectedAnswers[i]"
+                [class.current]="i === currentIndex"
+                (click)="currentIndex = i">
+          </span>
+        </div>
+      </div>
+
+    </div>
+  }
+
+  <!-- ── Results Screen ──────────────────────────────────────────────── -->
+  @if (phase === 'results' && evalResult) {
+    <div class="results-page">
+
+      <!-- Score card -->
+      <div class="score-card card">
+        <div class="score-ring" [attr.data-score]="evalResult.score">
+          <svg viewBox="0 0 100 100">
+            <circle cx="50" cy="50" r="42" class="ring-bg"/>
+            <circle cx="50" cy="50" r="42" class="ring-fill"
+                    [style.stroke-dasharray]="scoreArc + ' 264'"
+                    [class.good]="evalResult.score >= 70"
+                    [class.ok]="evalResult.score >= 40 && evalResult.score < 70"
+                    [class.bad]="evalResult.score < 40"/>
+          </svg>
+          <div class="score-label">
+            <span class="score-pct">{{ evalResult.score }}%</span>
+            <span class="score-grade">{{ evalResult.grade }}</span>
+          </div>
+        </div>
+
+        <div class="score-stats">
+          <div class="stat"><span class="stat-val">{{ evalResult.correct }}</span><span class="stat-label">Correct</span></div>
+          <div class="stat"><span class="stat-val">{{ evalResult.total - evalResult.correct }}</span><span class="stat-label">Wrong</span></div>
+          <div class="stat"><span class="stat-val">{{ evalResult.total }}</span><span class="stat-label">Total</span></div>
+        </div>
+
+        <p class="overall-feedback">{{ evalResult.overall_feedback }}</p>
+      </div>
+
+      <!-- Feedback details -->
+      <div class="feedback-grid">
+
+        @if (evalResult.improvement_tips?.length) {
+          <div class="feedback-card card">
+            <h3>💡 Tips to Improve</h3>
+            <ul>
+              <li *ngFor="let tip of evalResult.improvement_tips">{{ tip }}</li>
+            </ul>
+          </div>
+        }
+
+        @if (evalResult.next_topic_suggestion) {
+          <div class="feedback-card card next-topic">
+            <h3>➡️ Study Next</h3>
+            <p class="next-topic-name">{{ evalResult.next_topic_suggestion | titlecase }}</p>
+            <button class="ask-btn" (click)="askAboutNextTopic()">Ask AI Guru about it →</button>
+          </div>
+        }
+      </div>
+
+      <!-- Per-question breakdown -->
+      <div class="questions-review card">
+        <h3>📋 Question Review</h3>
+        <div class="review-item" *ngFor="let qf of evalResult.question_feedback">
+          <div class="review-header">
+            <span class="review-q">Q{{ qf.question_id }}. {{ qf.question }}</span>
+            <span class="review-status" [class.correct]="qf.is_correct" [class.wrong]="!qf.is_correct">
+              {{ qf.is_correct ? '✅' : '❌' }}
+            </span>
+          </div>
+          @if (!qf.is_correct) {
+            <div class="review-answers">
+              <span class="your-ans">Your answer: <strong>{{ qf.user_answer }}</strong></span>
+              <span class="correct-ans">Correct: <strong>{{ qf.correct_answer }}</strong></span>
+            </div>
+          }
+          <p class="review-explanation">{{ qf.explanation }}</p>
+        </div>
+      </div>
+
+      <!-- Action buttons -->
+      <div class="results-actions">
+        <button class="action-btn" (click)="retakeQuiz()">🔄 Retake Quiz</button>
+        <button class="action-btn primary" (click)="newQuiz()">📝 New Quiz</button>
+        <button class="action-btn" (click)="goToProgress()">📊 View Progress</button>
+      </div>
+
+    </div>
+  }
+
+</div>

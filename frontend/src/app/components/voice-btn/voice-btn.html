@@ -1,0 +1,16 @@
+<button
+  class="voice-btn"
+  [class.recording]="isRecording"
+  [class.speaking]="isSpeaking"
+  [disabled]="!micSupported || disabled"
+  (click)="toggle()"
+  [title]="btnTitle">
+
+  <span class="voice-icon">
+    @if (isRecording) { 🔴 }
+    @else if (isSpeaking) { 🔊 }
+    @else { 🎤 }
+  </span>
+
+  <span class="voice-ripple" *ngIf="isRecording"></span>
+</button>

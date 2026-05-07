@@ -1,0 +1,31 @@
+<header class="guru-header">
+  <div class="header-left">
+    <div class="logo">
+      <span class="logo-icon">🎓</span>
+      <div class="logo-text">
+        <span class="logo-title">AI Guru</span>
+        <span class="logo-sub">Offline Personal Teacher</span>
+      </div>
+    </div>
+  </div>
+
+  <nav class="header-nav">
+    <a routerLink="/chat"     routerLinkActive="active" class="nav-link">💬 Chat</a>
+    <a routerLink="/quiz"     routerLinkActive="active" class="nav-link">📝 Quiz</a>
+    <a routerLink="/progress" routerLinkActive="active" class="nav-link">📊 Progress</a>
+  </nav>
+
+  <div class="header-right">
+    <!-- Language Selector -->
+    <select class="lang-select" [value]="currentLanguage" (change)="onLanguageChange($event)">
+      <option *ngFor="let lang of languages" [value]="lang">{{ lang }}</option>
+    </select>
+
+    <!-- Backend status indicator -->
+    <div class="status-badge" [class.online]="isOnline" [class.offline]="!isOnline"
+         [title]="isOnline ? 'AI Guru is running' : 'Backend offline'">
+      <span class="status-dot"></span>
+      {{ isOnline ? 'Online' : 'Offline' }}
+    </div>
+  </div>
+</header>

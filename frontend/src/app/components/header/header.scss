@@ -1,0 +1,88 @@
+.guru-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  height: 64px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  box-shadow: 0 2px 20px rgba(0,0,0,0.4);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    .logo-icon { font-size: 2rem; }
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+      .logo-title { font-size: 1.2rem; font-weight: 700; color: #e2b96f; letter-spacing: 0.5px; }
+      .logo-sub   { font-size: 0.65rem; color: #8899aa; }
+    }
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 0.5rem;
+    .nav-link {
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      color: #aab4be;
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: all 0.2s;
+      &:hover   { color: #fff; background: rgba(255,255,255,0.1); }
+      &.active  { color: #e2b96f; background: rgba(226,185,111,0.15); }
+    }
+  }
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+
+    .lang-select {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.15);
+      color: #cdd6e0;
+      padding: 0.3rem 0.6rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      outline: none;
+      option { background: #1a1a2e; }
+    }
+
+    .status-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      .status-dot {
+        width: 8px; height: 8px;
+        border-radius: 50%;
+        animation: pulse 2s infinite;
+      }
+      &.online  { color: #4ade80; background: rgba(74,222,128,0.1);
+                  .status-dot { background: #4ade80; } }
+      &.offline { color: #f87171; background: rgba(248,113,113,0.1);
+                  .status-dot { background: #f87171; animation: none; } }
+    }
+  }
+
+  @media (max-width: 600px) {
+    .header-nav { display: none; }
+    .logo-sub   { display: none; }
+  }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.4; }
+}
